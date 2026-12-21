@@ -18,14 +18,15 @@ and now enable the extension using your neon config
 
 ```yml
 extensions:
-	# add theese four lines
-	console: Kdyby\Console\DI\ConsoleExtension
+	# add theese three lines
 	events: Kdyby\Events\DI\EventsExtension
 	annotations: Kdyby\Annotations\DI\AnnotationsExtension
 	doctrine: Kdyby\Doctrine\DI\OrmExtension
 ```
 
-Please see documentation, on how to configure [Kdyby/Events](https://github.com/Kdyby/Events/blob/master/docs/en/index.md), [Kdyby/Console](https://github.com/Kdyby/Console/blob/master/docs/en/index.md) and [Kdyby/Annotations](https://github.com/Kdyby/Annotations/blob/master/docs/en/index.md).
+Please see documentation, on how to configure [Kdyby/Events](https://github.com/Kdyby/Events/blob/master/docs/en/index.md) and [Kdyby/Annotations](https://github.com/Kdyby/Annotations/blob/master/docs/en/index.md).
+
+Console commands (Doctrine ORM commands and the `em`/`db` helpers) are tagged `console.command` and `console.helper`; register them with any console integration that collects these tags.
 
 Also, you don't have to install Kdyby/Events if you don't want to, Kdyby/Doctrine should work fine without it.
 

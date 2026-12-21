@@ -39,6 +39,8 @@ class OrmExtension extends Nette\DI\CompilerExtension
 	const ANNOTATION_DRIVER = 'annotations';
 	const PHP_NAMESPACE = '[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff\\\\]*';
 	const TAG_CONNECTION = 'doctrine.connection';
+	const TAG_CONSOLE_COMMAND = 'console.command';
+	const TAG_CONSOLE_HELPER = 'console.helper';
 	const TAG_ENTITY_MANAGER = 'doctrine.entityManager';
 	const TAG_BIND_TO_MANAGER = 'doctrine.bindToManager';
 	const TAG_REPOSITORY_ENTITY = 'doctrine.repositoryEntity';
@@ -220,7 +222,7 @@ class OrmExtension extends Nette\DI\CompilerExtension
 
 		foreach ($this->loadFromFile(__DIR__ . '/console.neon') as $i => $command) {
 			$cli = $builder->addDefinition($this->prefix('cli.' . $i))
-				->addTag(Kdyby\Console\DI\ConsoleExtension::TAG_COMMAND)
+				->addTag(self::TAG_CONSOLE_COMMAND)
 				->addTag(Nette\DI\Extensions\InjectExtension::TAG_INJECT, FALSE); // lazy injects
 
 			if (is_string($command)) {
@@ -418,11 +420,11 @@ class OrmExtension extends Nette\DI\CompilerExtension
 		if ($isDefault) {
 			$builder->addDefinition($this->prefix('helper.entityManager'))
 				->setFactory(EntityManagerHelper::class, ['@' . $managerServiceId])
-				->addTag(Kdyby\Console\DI\ConsoleExtension::HELPER_TAG, 'em');
+				->addTag(self::TAG_CONSOLE_HELPER, 'em');
 
 			$builder->addDefinition($this->prefix('helper.connection'))
 				->setFactory(\Doctrine\DBAL\Tools\Console\ConnectionProvider\SingleConnectionProvider::class, [$connectionService])
-				->addTag(Kdyby\Console\DI\ConsoleExtension::HELPER_TAG, 'db');
+				->addTag(self::TAG_CONSOLE_HELPER, 'db');
 
 			$builder->addAlias($this->prefix('schemaValidator'), $this->prefix($name . '.schemaValidator'));
 			$builder->addAlias($this->prefix('schemaTool'), $this->prefix($name . '.schemaTool'));
